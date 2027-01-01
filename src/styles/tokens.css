@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette — Surfaces & Backgrounds */
+  --bg-app: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f3f9;
+  --bg-surface-hover: #eef0f7;
+  --bg-sidebar: #ffffff;
+
+  /* Palette — Typography */
+  --text-primary: #141824;
+  --text-secondary: #515e75;
+  --text-muted: #6e7b91;
+  --text-inverse: #ffffff;
+
+  /* Palette — Borders */
+  --border-subtle: #e4e7f0;
+  --border-default: #d3d9e6;
+  --border-strong: #b8c1d4;
+
+  /* Palette — Brand Indigo Accent (WCAG AA compliant contrast) */
+  --accent-50: #EEF2FF;
+  --accent-100: #E0E7FF;
+  --accent-200: #C7D2FE;
+  --accent-500: #6366F1;
+  --accent-600: #4F46E5;
+  --accent-700: #4338CA;
+
+  /* Palette — Semantic States (Borderless) */
+  --status-success-bg: #DCFCE7;
+  --status-success-text: #15803D;
+
+  --status-warning-bg: #FEF3C7;
+  --status-warning-text: #B45309;
+
+  --status-danger-bg: #FEE2E2;
+  --status-danger-text: #DC2626;
+
+  --status-info-bg: #DBEAFE;
+  --status-info-text: #1D4ED8;
+
+  --status-neutral-bg: #E2E8F0;
+  --status-neutral-text: #334155;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(20, 24, 36, 0.04);
+  --shadow-sm: 0 2px 6px rgba(20, 24, 36, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 24, 36, 0.08);
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Visible accessible focus states */
+:focus-visible {
+  outline: 2px solid var(--accent-600);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 16px;
+  background: var(--accent-600);
+  color: var(--text-inverse);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  z-index: 100;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@layer components {
+  /* Utility classes driven by semantic tokens */
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--accent-600);
+    color: var(--text-inverse);
+    border: 1px solid var(--accent-600);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-700);
+    border-color: var(--accent-700);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-surface-subtle);
+    border-color: var(--border-strong);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger-text);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background-color: #fee2e2;
+  }
+
+  .input-field {
+    width: 100%;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color 140ms ease;
+  }
+
+  .input-field:hover {
+    border-color: var(--border-strong);
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: var(--accent-600);
+    box-shadow: var(--focus-ring);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
